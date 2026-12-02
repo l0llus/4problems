@@ -1,0 +1,30 @@
+@host = http://localhost:3000
+
+### 1. Реєстрація
+POST {{host}}/api/auth/sign-up
+Content-Type: application/json
+
+{ "email": "user@test.com", "password": "password123" }
+
+### 2. Вхід (з відповіді скопіюй token)
+POST {{host}}/api/auth/sign-in
+Content-Type: application/json
+
+{ "email": "user@test.com", "password": "password123" }
+
+### 3. Створення книги без токена (очікуємо 401)
+POST {{host}}/api/books
+Content-Type: application/json
+
+{ "title": "Тест 1", "description": "Довгий опис тестової книги", "isbn": "978-966-0000-1", "pages": 320, "price": 250.5, "published_date": "2024-05-20", "genre": "FANTASY", "author_id": 1 }
+
+### 4. Створення з токеном (встав свій токен замість TOKEN, очікуємо 201)
+POST {{host}}/api/books
+Content-Type: application/json
+Authorization: Bearer TOKEN
+
+{ "title": "Тест 1", "description": "Довгий опис тестової книги", "isbn": "978-966-0000-1", "pages": 320, "price": 250.5, "published_date": "2024-05-20", "genre": "FANTASY", "author_id": 1 }
+
+### 5. Видалення звичайним USER (очікуємо 403)
+DELETE {{host}}/api/books/61
+Authorization: Bearer TOKEN

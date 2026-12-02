@@ -1,0 +1,28 @@
+$kind: http-request
+name: ""
+url: |+
+  http://localhost:3000/api/books
+
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Моя тестова книга\",\r
+
+    \    \"description\": \"Довгий опис тестової книги для перевірки\",\r
+
+    \    \"isbn\": \"978-966-0000-1\",\r
+
+    \    \"pages\": 320,\r
+
+    \    \"price\": 250.5,\r
+
+    \    \"published_date\": \"2024-05-20\",\r
+
+    \    \"genre\": \"FANTASY\",\r
+
+    \    \"author_id\": 1\r
+
+    }"
+order: 1000
